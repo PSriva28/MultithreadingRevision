@@ -1,0 +1,25 @@
+Synchronization in Java Multithreading
+
+Why do we need Synchronization? 
+- Data inconsistency : when multiple threads work simultaneously sharing the same object, the output might be not as expected
+- Race conditions : threads racing with each other, interfering 
+- one thread is not seeing the updates of the other thread
+
+Synchronization is a mechanism that only one thread can access the shared resource(Which can be method/variable/or any logic) at a time, and when it finishes using the object then the second thread will use it and the other threads. So that the threads do not interfere with each other and the output we receive is unexpected.
+For eg:- in a library when one copy of the book is present, when a person issues book, then after it is being used by the first person, the second person can issue the book. 
+or two people using the same account in a ATM, for eg one person is withdrawing money from A atm machine, and by the time the B person uses it shows insuffcient balance.
+
+For reference see, Counter.java and Test.java
+when I run the test.java- final increment value of the count should be 20000 instead we are getting this output
+
+PS D:\Multithreading in Java\Synchronization> java Test.java
+Final count: 15617
+PS D:\Multithreading in Java\Synchronization> java Test.java
+Final count: 16143
+PS D:\Multithreading in Java\Synchronization> java Test.java
+Final count: 18958
+PS D:\Multithreading in Java\Synchronization> java Test.java
+
+this is because the two threads are running simultaneously, sharing one count variable, therefore inconsitent data. 
+Now in Counter.java, if you add synchronized keyword, you will get the expected output i.e. 20000 in the first turn only
+why? because it makes sure that after one thread has stop using the counter variable then only the other thread can access the counter variable.

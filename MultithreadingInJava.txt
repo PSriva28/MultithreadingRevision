@@ -1,0 +1,24 @@
+In java, Multithreading is supported by two classes- java.lang.Thread class and java.lang.Runnable Class.
+
+As soon as the Java programs starts, one thread begins running called the main thread. responsible for executing the main thread of a program.
+
+Single Core Env - Java's Multithreading is supported by JVM and OS both which switch between threads to give illusion of concurrency. Threads share single core, time slicing is used to manage thread execution.
+Multi Core Env - JVM and OS takes full advantage of all available cores.
+
+In folder creating first thread using extends keyword. 
+-> If you run the hello.java file then you will se how randomly the hello and world is printing. or thread name i.e. main or thread-0 is printing. Sometimes the hello will be printed and Sometimes the world will be printed.
+
+Thread Lifecycle -- see program Threadlifecycle.java
+NEW - When the thread is created and not started. 
+RUNNABLE - when we start the created thread by t.start()
+RUNNING - when the thread is being executed or running
+TIME WAITING/BLOCKED - when the thread is waiting for its time or other threads to complete its execution
+TERMINATED - when the thread has been executed and completed its work
+
+Note:- In java enum values, you will not get RUNNING state on getState() cause the when the thread is started only then it is said to be running
+
+When to implement RUNNABLE or use Thread class
+When there are two or more classes extending each other, then you cannot use the Thread class, instead use RUNNABLE. 
+See how to create thread using Runnable in ---- creatingfirstthreadusingimplements
+See how to create thread using Thread Class in --- creating first thread
+

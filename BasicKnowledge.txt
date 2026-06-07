@@ -1,0 +1,49 @@
+Before studing multithreading lets understand some few concepts. 
+
+1- What is CPU? 
+    CPU is the brain of the computer as we know. all the operations, arithmetic, logical, input/output operations are performed the CPU itself. 
+2- What is CORE?
+    Core is the individual processing unit of the CPU. Multiple cores means that it is capable of performing multiple tasks simultaneously. CPU ka jitna kaam hota hai sab core main hi hota hai.
+3- What is PROGRAM?
+    set of instructions written in a programming language that tells a computer to perform certain task. Eg MS Word is a program.
+4- What is PROCESS?
+    instance of a program that is being executed. Jaise hi koi program open kiya, vaise hi ek process chalu ho jata hai.
+5- What is THREAD?
+    It is the smallest unit of the process. Word mai user input kr rahe hai toh vo ek thread, spell check ho rah hai toh dusra thread. A process may have multiple threads but they run independently. Jaise google chrome, edge brave these are programs, on opening it process starts, we open one tab and lets play youtube in that tab, then one thread is responsible for executing it. Now if we open suppose wikipedia in another tab, does the thread stops the working of the first tab? No. 
+6- What is Multitasking?
+    It allows an operating system to run multiple processes simultaneously. Eg spotify khol liya, brave bhi khula hai, vs code bhi khula hai aur whatsapp bhi.
+    Single core OS - OS Scheduler is responsible and it does through context switching and time-sharing.
+    Multi core OS - through multiple cores and OS Scheduler balances the thread.
+7- What is Multithreading?
+    Ability of executing multiple threads(khhob sare kaam) within a single process(ek hi app main - word) concurrently. Multithreading enhances the efficiency of multitasking. How? by breaking down individual tasks into smaller tasks or threads. These threads can be processed simultaneously making better use of CPU.
+    Single core OS - Threads and process are managed by the same OS Scheduler. How ? **Time slicing and **context-switching to create the illusion of simultaneously execution. 
+    Multi core OS - Threads and Processes run parallel on different cores, with the OS Scheduler distributing each task to different cores to optimize the performance.
+
+**Key differences.
+Multitasking running of multiple applications(programs/processes) while Multithreading granular dealing with multiple threads(tasks) with the same app or process.
+
+Multitasking operates at the level of processes which are OS primary unit of execution while Multithreading operates at the level of threads which are primary unit of process.
+
+Multitasking involves managing resources between completely different programs which may have independent memory spaces and system resources while multithreading manages resources within a single program where threads share the same memory and resources.
+
+**Time Slicing
+OS schedular divides the CPU time into time intervals or quanta. 
+Hoga kya? Os Scheduler fir ye time slices allocate karegi to different process or threads.
+Kyun? taki single process/thread CPU ka sara time na kha le(monopolize na kare cpu ko), improving responsiveness, enabling concurrent execution.
+Real Life - Jaise us humans divide our time into doing multiple tasks in a day, ki how much hours we will study,workout, eat bath etc.
+
+**Context switching
+process of saving the current state of currently running process/thread and load the saved state of the incoming process/thread
+Hoga Kya? OS Scheduler perform karna hai context switch karta jaise hi ek process/thread ka quanta ka time expire ho jata taki CPU ka focus dusra process/thread par ho.
+Kyun? multithreading ho sake.
+
+The "bit" refers to how much data the CPU can process at one time and how much RAM it can address.
+Data Processing Width
+32-bit CPU processes 32 bits at a time
+64-bit CPU processes 64 bits at a time
+Simple analogy — ek 2 lane road vs 4 lane highway. Jyada lanes = jyada data ek saath.
+
+RAM Addressing — the most practical difference
+32-bit OS can address maximum 4 GB RAM (2³² memory locations)
+64-bit OS can address theoretically 16 Exabytes (2⁶⁴ — practically ~128 GB to 2TB depending on OS)
+Matlab agar tumhare PC mein 
